@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JP · Progress Tracker</title>
+<title>Money Hub · Personal Budget Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,20 +14,15 @@
     --bg-elev: #141416;
     --bg-card: #1a1a1d;
     --border: #2a2a2f;
-    --border-bright: #3a3a42;
     --text: #f5f5f4;
     --text-dim: #a1a1aa;
     --text-muted: #71717a;
-    --accent: #f97316;
-    --accent-dim: #7c2d12;
+    --accent: #f59e0b;
     --green: #22c55e;
     --red: #ef4444;
     --blue: #3b82f6;
-    --yellow: #eab308;
-    --purple: #a855f7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -36,908 +31,349 @@
     line-height: 1.6;
     min-height: 100vh;
     background-image:
-      radial-gradient(at 20% 0%, rgba(249, 115, 22, 0.08) 0, transparent 50%),
-      radial-gradient(at 80% 100%, rgba(59, 130, 246, 0.05) 0, transparent 50%);
+      radial-gradient(at 15% 0%, rgba(245, 158, 11, 0.08) 0, transparent 45%),
+      radial-gradient(at 95% 100%, rgba(59, 130, 246, 0.08) 0, transparent 45%);
   }
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 32px 20px 80px;
-  }
-
-  /* HEADER */
-  .header {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 32px;
-    margin-bottom: 32px;
-  }
-  .meta-line {
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
+  .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 70px; }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 28px; }
+  .meta-line { color: var(--text-muted); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 12px; }
   .meta-line span { color: var(--accent); }
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: clamp(36px, 8vw, 56px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin-bottom: 14px;
-  }
-  h1 em {
-    font-style: italic;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .subtitle {
-    font-family: 'Fraunces', serif;
-    font-size: 16px;
-    font-style: italic;
-    color: var(--text-dim);
-    max-width: 600px;
-  }
+  h1 { font-family: 'Fraunces', serif; font-size: clamp(34px, 7vw, 56px); line-height: 0.95; margin-bottom: 10px; }
+  h1 em { color: var(--accent); font-style: italic; font-weight: 600; }
+  .subtitle { font-family: 'Fraunces', serif; color: var(--text-dim); font-style: italic; font-size: 17px; }
 
-  /* STATS */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .stat {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 16px 14px;
-  }
-  .stat-label {
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-  .stat-value {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: 26px;
-    line-height: 1;
-    color: var(--text);
-  }
-  .stat-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .stat-value.positive { color: var(--green); }
-  .stat-value.negative { color: var(--red); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-muted); margin-bottom: 8px; }
+  .stat-value { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 800; line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .positive { color: var(--green); }
+  .negative { color: var(--red); }
 
-  /* SECTION */
-  section {
-    margin-bottom: 48px;
-  }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .section-hint {
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
+  section { margin-bottom: 36px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .section-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; }
+  .section-hint { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .12em; }
 
-  /* FORM */
-  .form {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px;
-  }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-  }
-  .field label {
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 10px; }
+  .field { display: flex; flex-direction: column; }
+  .field label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .15em; margin-bottom: 6px; }
   .field input, .field select, .field textarea {
-    background: var(--bg-elev);
     border: 1px solid var(--border);
+    background: var(--bg-elev);
     color: var(--text);
-    padding: 10px 12px;
     border-radius: 4px;
+    padding: 10px 12px;
     font-family: inherit;
-    font-size: 14px;
-    transition: border-color 0.15s;
   }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+  .field textarea { min-height: 60px; resize: vertical; }
   .field.full { grid-column: 1 / -1; }
-  textarea { resize: vertical; min-height: 60px; }
 
-  .btn {
-    background: var(--accent);
-    color: #000;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn:hover { background: #fb923c; }
-  .btn-secondary {
-    background: var(--bg-elev);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover { background: var(--border); }
-  .btn-ghost {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    font-size: 10px;
-  }
-  .btn-ghost:hover { color: var(--text); border-color: var(--border-bright); }
+  .actions { display: flex; gap: 10px; align-items: center; }
+  .btn { border: none; border-radius: 4px; padding: 11px 18px; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--accent); color: #1a1a1d; }
+  .btn-secondary { background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
 
-  .form-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-  .form-msg {
-    font-size: 12px;
-    color: var(--green);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .form-msg.show { opacity: 1; }
+  .budget-meter { margin-top: 12px; }
+  .bar-track { height: 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--accent), var(--red)); transition: width .2s; }
+  .meter-label { margin-top: 8px; color: var(--text-muted); font-size: 12px; }
 
-  /* CHART */
-  .chart-wrap {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px;
-    height: 320px;
-    position: relative;
-  }
-  .empty-state {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    color: var(--text-muted);
-    font-size: 13px;
-    font-style: italic;
-    font-family: 'Fraunces', serif;
-  }
+  .chart-wrap { height: 300px; position: relative; }
+  .empty { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--text-muted); font-family: 'Fraunces', serif; font-style: italic; }
 
-  /* TABLE */
-  .table-wrap {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-  thead th {
-    background: var(--bg-elev);
-    padding: 12px 10px;
-    text-align: left;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-    font-weight: 500;
-  }
-  tbody td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-dim);
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: var(--bg-elev); }
-  .delta-pos { color: var(--red); }
-  .delta-neg { color: var(--green); }
-  .row-del {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    padding: 4px 8px;
-    font-size: 14px;
-  }
-  .row-del:hover { color: var(--red); }
+  .table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--bg-elev); color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; }
+  tr:last-child td { border-bottom: none; }
+  .tag { border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+  .tag-income { color: var(--green); border-color: rgba(34,197,94,.6); }
+  .tag-expense { color: var(--red); border-color: rgba(239,68,68,.6); }
+  .del { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 14px; }
+  .del:hover { color: var(--red); }
 
-  /* PROGRESS GRID */
-  .week-grid {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px;
-  }
-  .weeks-12 {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-  }
-  .week-box {
-    aspect-ratio: 1;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: 'Fraunces', serif;
-  }
-  .week-box:hover { border-color: var(--border-bright); }
-  .week-box .w-num {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text-muted);
-  }
-  .week-box .w-lbl {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-  .week-box.done {
-    background: rgba(34, 197, 94, 0.12);
-    border-color: var(--green);
-  }
-  .week-box.done .w-num { color: var(--green); }
-  .week-box.done .w-lbl { color: var(--green); opacity: 0.7; }
-  .week-box.current {
-    background: rgba(249, 115, 22, 0.12);
-    border-color: var(--accent);
-  }
-  .week-box.current .w-num { color: var(--accent); }
-  .week-box.current .w-lbl { color: var(--accent); opacity: 0.7; }
+  .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
 
-  /* RUNNA GRID */
-  .runna-grid {
-    display: grid;
-    gap: 10px;
-  }
-  .runna-week {
-    display: grid;
-    grid-template-columns: 60px repeat(3, 1fr);
-    gap: 8px;
-    align-items: center;
-  }
-  .runna-week-lbl {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: 18px;
-    color: var(--text-muted);
-  }
-  .runna-session {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .runna-session:hover { border-color: var(--border-bright); }
-  .runna-session-day {
-    font-size: 9px;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .runna-session-dist {
-    font-size: 13px;
-    color: var(--text);
-    font-weight: 500;
-  }
-  .runna-session.done {
-    background: rgba(59, 130, 246, 0.12);
-    border-color: var(--blue);
-  }
-  .runna-session.done .runna-session-day,
-  .runna-session.done .runna-session-dist { color: var(--blue); }
-
-  /* TARGETS */
-  .targets {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .target {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 4px;
-    padding: 16px;
-  }
-  .target-label {
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .target-value {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-  .target-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* FOOTER */
-  .footer {
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .footer-actions { display: flex; gap: 8px; }
-
-  /* MOBILE */
-  @media (max-width: 640px) {
-    .container { padding: 20px 16px 60px; }
+  @media (max-width: 760px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .form-grid { grid-template-columns: repeat(2, 1fr); }
-    .targets { grid-template-columns: 1fr; }
-    .weeks-12 { grid-template-columns: repeat(4, 1fr); }
-    .runna-week { grid-template-columns: 40px repeat(3, 1fr); }
-    table { font-size: 11px; }
-    thead th, tbody td { padding: 8px 6px; }
-    h1 { font-size: 32px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .container { padding: 20px 14px 50px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-
-  <!-- HEADER -->
   <header class="header">
-    <div class="meta-line">Training Hub · <span>Body Recomp</span> · Strength · Running</div>
-    <h1>Progress.<br><em>Measured weekly.</em></h1>
-    <p class="subtitle">Weight, composition, and program adherence. Data drives the adjustments.</p>
+    <div class="meta-line">Money Hub · <span>Budget + Habits</span> · Data-first</div>
+    <h1>Budget smarter.<br><em>Build confidence weekly.</em></h1>
+    <p class="subtitle">Track every dollar, measure spending against your monthly cap, and build better financial habits over time.</p>
   </header>
 
-  <!-- STATS -->
   <div class="stats">
-    <div class="stat">
-      <div class="stat-label">Current Weight</div>
-      <div class="stat-value" id="stat-current">—</div>
-      <div class="stat-sub" id="stat-current-date">No data yet</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Change</div>
-      <div class="stat-value" id="stat-change">—</div>
-      <div class="stat-sub" id="stat-change-sub">From baseline</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Strength</div>
-      <div class="stat-value" id="stat-strength">—/12</div>
-      <div class="stat-sub">Weeks complete</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Runna 5K</div>
-      <div class="stat-value" id="stat-runna">—/18</div>
-      <div class="stat-sub">Sessions complete</div>
-    </div>
+    <div class="stat"><div class="stat-label">Balance</div><div class="stat-value" id="stat-balance">$0.00</div><div class="stat-sub" id="stat-balance-sub">Income - expenses</div></div>
+    <div class="stat"><div class="stat-label">Income</div><div class="stat-value positive" id="stat-income">$0.00</div><div class="stat-sub">Current month</div></div>
+    <div class="stat"><div class="stat-label">Expenses</div><div class="stat-value negative" id="stat-expense">$0.00</div><div class="stat-sub">Current month</div></div>
+    <div class="stat"><div class="stat-label">Savings Rate</div><div class="stat-value" id="stat-rate">—</div><div class="stat-sub">(Income - Expenses) / Income</div></div>
   </div>
 
-  <!-- CHECK-IN FORM -->
   <section>
-    <div class="section-head">
-      <div class="section-title">Weekly Check-In</div>
-      <div class="section-hint">Log once per week</div>
+    <div class="section-head"><div class="section-title">Monthly Budget Setup</div><div class="section-hint">Set and monitor your cap</div></div>
+    <div class="card">
+      <div class="grid">
+        <div class="field"><label for="f-month">Month</label><input id="f-month" type="month"></div>
+        <div class="field"><label for="f-budget">Budget Limit ($)</label><input id="f-budget" type="number" step="0.01" min="0" placeholder="e.g. 2800"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-budget">Save Budget</button>
+        <span id="budget-msg" style="color:var(--green);font-size:12px;opacity:0;transition:.2s;">✓ Budget saved</span>
+      </div>
+      <div class="budget-meter">
+        <div class="bar-track"><div class="bar-fill" id="budget-fill"></div></div>
+        <div class="meter-label" id="budget-label">No monthly budget yet.</div>
+      </div>
     </div>
-    <div class="form">
-      <div class="form-grid">
-        <div class="field">
-          <label for="f-date">Date</label>
-          <input type="date" id="f-date">
-        </div>
-        <div class="field">
-          <label for="f-weight">Weight (lb)</label>
-          <input type="number" id="f-weight" step="0.1" placeholder="e.g. 181.4">
-        </div>
-        <div class="field">
-          <label for="f-waist">Waist (in)</label>
-          <input type="number" id="f-waist" step="0.1" placeholder="optional">
-        </div>
-        <div class="field">
-          <label for="f-bf">Body Fat %</label>
-          <input type="number" id="f-bf" step="0.1" placeholder="optional">
-        </div>
-        <div class="field">
-          <label for="f-energy">Energy (1–5)</label>
-          <select id="f-energy">
-            <option value="">—</option>
-            <option value="1">1 · Drained</option>
-            <option value="2">2 · Low</option>
-            <option value="3">3 · Normal</option>
-            <option value="4">4 · Strong</option>
-            <option value="5">5 · Peak</option>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-title">Add Transaction</div><div class="section-hint">Income or expense</div></div>
+    <div class="card">
+      <div class="grid">
+        <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
+        <div class="field"><label for="f-type">Type</label><select id="f-type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+        <div class="field"><label for="f-category">Category</label>
+          <select id="f-category">
+            <option>Housing</option><option>Food</option><option>Transportation</option><option>Utilities</option><option>Health</option><option>Entertainment</option><option>Debt</option><option>Savings</option><option>Income</option><option>Other</option>
           </select>
         </div>
-        <div class="field">
-          <label for="f-sleep">Avg Sleep (hrs)</label>
-          <input type="number" id="f-sleep" step="0.1" placeholder="optional">
-        </div>
-        <div class="field full">
-          <label for="f-notes">Notes</label>
-          <textarea id="f-notes" placeholder="How did the week feel? PRs? Struggles? Nutrition adherence?"></textarea>
-        </div>
+        <div class="field"><label for="f-amount">Amount ($)</label><input id="f-amount" type="number" min="0" step="0.01" placeholder="e.g. 42.35"></div>
+        <div class="field full"><label for="f-note">Note</label><textarea id="f-note" placeholder="Add context: recurring bill, paycheck, impulse buy, etc."></textarea></div>
       </div>
-      <div class="form-actions">
-        <button class="btn" id="btn-save">Save Check-In</button>
-        <span class="form-msg" id="form-msg">✓ Saved</span>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-add">Save Transaction</button>
       </div>
     </div>
   </section>
 
-  <!-- CHART -->
-  <section>
-    <div class="section-head">
-      <div class="section-title">Weight Progress</div>
-      <div class="section-hint">Trend line · lbs</div>
+  <section class="two-col">
+    <div>
+      <div class="section-head"><div class="section-title">Balance Trend</div><div class="section-hint">Running total</div></div>
+      <div class="card chart-wrap">
+        <canvas id="chart"></canvas>
+        <div class="empty" id="chart-empty">Log your first transaction to see the trend.</div>
+      </div>
     </div>
-    <div class="chart-wrap">
-      <canvas id="chart-weight"></canvas>
-      <div class="empty-state" id="chart-empty" style="display:none;">Log your first check-in to see progress</div>
+    <div>
+      <div class="section-head"><div class="section-title">Top Expense Categories</div><div class="section-hint">This month</div></div>
+      <div class="card">
+        <div id="category-list" style="display:grid; gap:8px; font-size:12px; color:var(--text-dim);"></div>
+      </div>
     </div>
   </section>
 
-  <!-- HISTORY -->
   <section>
-    <div class="section-head">
-      <div class="section-title">History</div>
-      <div class="section-hint">All check-ins</div>
-    </div>
+    <div class="section-head"><div class="section-title">Transaction History</div><div class="section-hint">All records</div></div>
     <div class="table-wrap">
-      <table id="history-table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Weight</th>
-            <th>Δ</th>
-            <th>Waist</th>
-            <th>BF%</th>
-            <th>Energy</th>
-            <th>Notes</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="history-body">
-          <tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 32px;">No check-ins yet</td></tr>
-        </tbody>
+      <table>
+        <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead>
+        <tbody id="history"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- STRENGTH BLOCK -->
-  <section>
-    <div class="section-head">
-      <div class="section-title">12-Week Strength Block</div>
-      <div class="section-hint">Tap to mark complete</div>
-    </div>
-    <div class="week-grid">
-      <div class="weeks-12" id="strength-grid"></div>
-    </div>
-  </section>
-
-  <!-- RUNNA -->
-  <section>
-    <div class="section-head">
-      <div class="section-title">Runna 5K Plan</div>
-      <div class="section-hint">6 weeks · Apr 20 – May 30</div>
-    </div>
-    <div class="week-grid">
-      <div class="runna-grid" id="runna-grid"></div>
-    </div>
-  </section>
-
-  <!-- TARGETS -->
-  <section>
-    <div class="section-head">
-      <div class="section-title">Targets</div>
-      <div class="section-hint">On the horizon</div>
-    </div>
-    <div class="targets">
-      <div class="target">
-        <div class="target-label">Body Composition</div>
-        <div class="target-value">~15% body fat</div>
-        <div class="target-sub">15–18 lb fat loss target</div>
-      </div>
-      <div class="target">
-        <div class="target-label">Lab Follow-Up</div>
-        <div class="target-value">July 14, 2026</div>
-        <div class="target-sub">Fasting · lipid panel + glucose</div>
-      </div>
-      <div class="target">
-        <div class="target-label">10K Race</div>
-        <div class="target-value">Early Nov 2026</div>
-        <div class="target-sub">Sub-60 min target</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div>JP · Training Hub 2026</div>
-    <div class="footer-actions">
-      <button class="btn btn-ghost" id="btn-export">Export JSON</button>
-      <button class="btn btn-ghost" id="btn-reset" style="color: var(--red); border-color: var(--red);">Reset All</button>
-    </div>
-  </footer>
-
+  <div class="actions" style="justify-content:flex-end; border-top:1px solid var(--border); padding-top:20px;">
+    <button class="btn btn-secondary" id="btn-export">Export JSON</button>
+    <button class="btn btn-danger" id="btn-reset">Reset All</button>
+  </div>
 </div>
 
 <script>
-  // ============ STATE ============
-  let state = {
-    checkins: [],
-    strength: {}, // { 1: true, 2: false, ... }
-    runna: {}     // { "1-tue": true, "1-thu": false, ... }
-  };
+let state = { transactions: [], budgets: {} };
+let chart = null;
 
-  // ============ RUNNA PLAN ============
-  const RUNNA = [
-    { w: 1, tue: "6×250m · 1.5km run", thu: "3× nest · 2.25km run", sat: "3.25km walk-run" },
-    { w: 2, tue: "1.0km easy",     thu: "2.5km walk-run",  sat: "3.5km walk-run" },
-    { w: 3, tue: "2.25km easy",    thu: "4.0km walk-run",  sat: "4.0km walk-run" },
-    { w: 4, tue: "2.25km easy",    thu: "4.25km walk-run", sat: "3.25km easy" },
-    { w: 5, tue: "3.0km easy",     thu: "5.0km walk-run",  sat: "4.0km easy" },
-    { w: 6, tue: "3.5km easy",     thu: "5.0km walk-run",  sat: "5K TIME TRIAL" }
-  ];
+function monthKey(dateStr) { return dateStr.slice(0, 7); }
+function money(n) { return `$${Number(n || 0).toFixed(2)}`; }
+function fmtDate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 
-  const STRENGTH_BLOCKS = {
-    1: "Accum", 2: "Accum", 3: "Accum", 4: "Accum",
-    5: "Intens", 6: "Intens", 7: "Intens", 8: "Intens",
-    9: "Peak", 10: "Peak", 11: "Peak", 12: "Deload"
-  };
+function loadState() {
+  try {
+    const raw = localStorage.getItem('money_hub_state');
+    if (raw) state = JSON.parse(raw);
+  } catch (e) {}
+  if (!state.transactions) state.transactions = [];
+  if (!state.budgets) state.budgets = {};
+}
 
-  // ============ STORAGE ============
-  async function loadState() {
-    try {
-      const raw = localStorage.getItem('tracker_state');
-      if (raw) state = JSON.parse(raw);
-    } catch (e) { /* first load, no data */ }
+function saveState() { localStorage.setItem('money_hub_state', JSON.stringify(state)); }
 
-    // Ensure defaults for new fields
-    if (!state.checkins) state.checkins = [];
-    if (!state.strength) state.strength = {};
-    if (!state.runna) state.runna = {};
+function getMonthTotals(month) {
+  const monthTx = state.transactions.filter(t => monthKey(t.date) === month);
+  const income = monthTx.filter(t => t.type === 'income').reduce((a,b) => a + b.amount, 0);
+  const expense = monthTx.filter(t => t.type === 'expense').reduce((a,b) => a + b.amount, 0);
+  return { income, expense, balance: income - expense, monthTx };
+}
+
+function renderStats() {
+  const selectedMonth = document.getElementById('f-month').value || new Date().toISOString().slice(0,7);
+  const { income, expense, balance } = getMonthTotals(selectedMonth);
+  document.getElementById('stat-income').textContent = money(income);
+  document.getElementById('stat-expense').textContent = money(expense);
+  document.getElementById('stat-balance').textContent = money(balance);
+
+  const rateEl = document.getElementById('stat-rate');
+  if (income > 0) {
+    const rate = ((balance / income) * 100).toFixed(1);
+    rateEl.textContent = `${rate}%`;
+    rateEl.className = `stat-value ${balance >= 0 ? 'positive' : 'negative'}`;
+  } else {
+    rateEl.textContent = '—';
+    rateEl.className = 'stat-value';
   }
 
-  async function saveState() {
-    try {
-      localStorage.setItem('tracker_state', JSON.stringify(state));
-    } catch (e) {
-      console.error('Save failed', e);
-    }
+  const budget = Number(state.budgets[selectedMonth] || 0);
+  const fill = document.getElementById('budget-fill');
+  const label = document.getElementById('budget-label');
+  if (!budget) {
+    fill.style.width = '0%';
+    label.textContent = 'No monthly budget yet.';
+  } else {
+    const pct = Math.min((expense / budget) * 100, 100);
+    fill.style.width = pct + '%';
+    const left = budget - expense;
+    label.textContent = `${money(expense)} of ${money(budget)} used (${pct.toFixed(0)}%). ${left >= 0 ? money(left) + ' left' : money(Math.abs(left)) + ' over budget'}.`;
   }
+}
 
-  // ============ RENDER ============
-  let chart = null;
-
-  function fmtDate(iso) {
-    const d = new Date(iso + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit' });
+function renderChart() {
+  const sorted = [...state.transactions].sort((a,b) => a.date.localeCompare(b.date));
+  const canvas = document.getElementById('chart');
+  const empty = document.getElementById('chart-empty');
+  if (!sorted.length) {
+    canvas.style.display = 'none';
+    empty.style.display = 'flex';
+    if (chart) { chart.destroy(); chart = null; }
+    return;
   }
+  canvas.style.display = 'block';
+  empty.style.display = 'none';
 
-  function renderStats() {
-    const sorted = [...state.checkins].sort((a,b) => a.date.localeCompare(b.date));
-    const latest = sorted[sorted.length - 1];
-    const baseline = sorted[0];
+  let running = 0;
+  const points = sorted.map(t => {
+    running += t.type === 'income' ? t.amount : -t.amount;
+    return { x: fmtDate(t.date), y: Number(running.toFixed(2)) };
+  });
 
-    if (latest) {
-      document.getElementById('stat-current').textContent = latest.weight + ' lb';
-      document.getElementById('stat-current-date').textContent = fmtDate(latest.date);
-    } else {
-      document.getElementById('stat-current').textContent = '—';
-      document.getElementById('stat-current-date').textContent = 'No data yet';
-    }
+  if (chart) chart.destroy();
+  chart = new Chart(canvas, {
+    type: 'line',
+    data: { labels: points.map(p => p.x), datasets: [{ data: points.map(p => p.y), borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,.15)', fill: true, tension: .25, pointRadius: 4 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#71717a' }, grid: { color: '#2a2a2f' } }, x: { ticks: { color: '#71717a' }, grid: { color: '#2a2a2f' } } } }
+  });
+}
 
-    if (latest && baseline && latest !== baseline) {
-      const delta = +(latest.weight - baseline.weight).toFixed(1);
-      const el = document.getElementById('stat-change');
-      el.textContent = (delta > 0 ? '+' : '') + delta + ' lb';
-      el.className = 'stat-value ' + (delta < 0 ? 'positive' : delta > 0 ? 'negative' : '');
-      document.getElementById('stat-change-sub').textContent = 'Since ' + fmtDate(baseline.date);
-    } else {
-      document.getElementById('stat-change').textContent = '—';
-      document.getElementById('stat-change-sub').textContent = 'From baseline';
-    }
-
-    const strengthDone = Object.values(state.strength).filter(Boolean).length;
-    document.getElementById('stat-strength').textContent = strengthDone + '/12';
-
-    const runnaDone = Object.values(state.runna).filter(Boolean).length;
-    document.getElementById('stat-runna').textContent = runnaDone + '/18';
+function renderCategories() {
+  const selectedMonth = document.getElementById('f-month').value || new Date().toISOString().slice(0,7);
+  const expenses = getMonthTotals(selectedMonth).monthTx.filter(t => t.type === 'expense');
+  const byCategory = {};
+  for (const tx of expenses) byCategory[tx.category] = (byCategory[tx.category] || 0) + tx.amount;
+  const rows = Object.entries(byCategory).sort((a,b) => b[1]-a[1]).slice(0,6);
+  const wrap = document.getElementById('category-list');
+  if (!rows.length) {
+    wrap.innerHTML = '<div style="color:var(--text-muted);">No expense categories yet for this month.</div>';
+    return;
   }
+  wrap.innerHTML = rows.map(([name, total]) => `<div style="display:flex;justify-content:space-between;border:1px solid var(--border);background:var(--bg-elev);padding:8px 10px;border-radius:4px;"><span>${name}</span><strong>${money(total)}</strong></div>`).join('');
+}
 
-  function renderChart() {
-    const sorted = [...state.checkins].sort((a,b) => a.date.localeCompare(b.date));
-    const canvas = document.getElementById('chart-weight');
-    const empty = document.getElementById('chart-empty');
-
-    if (sorted.length < 1) {
-      canvas.style.display = 'none';
-      empty.style.display = 'flex';
-      if (chart) { chart.destroy(); chart = null; }
-      return;
-    }
-    canvas.style.display = 'block';
-    empty.style.display = 'none';
-
-    const data = {
-      labels: sorted.map(c => fmtDate(c.date)),
-      datasets: [{
-        label: 'Weight (lb)',
-        data: sorted.map(c => c.weight),
-        borderColor: '#f97316',
-        backgroundColor: 'rgba(249, 115, 22, 0.1)',
-        borderWidth: 2,
-        fill: true,
-        tension: 0.3,
-        pointBackgroundColor: '#f97316',
-        pointBorderColor: '#0a0a0b',
-        pointBorderWidth: 2,
-        pointRadius: 5,
-        pointHoverRadius: 7
-      }]
-    };
-
-    if (chart) chart.destroy();
-    chart = new Chart(canvas, {
-      type: 'line',
-      data,
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#141416',
-            borderColor: '#2a2a2f',
-            borderWidth: 1,
-            titleColor: '#f5f5f4',
-            bodyColor: '#a1a1aa',
-            titleFont: { family: 'JetBrains Mono', size: 12 },
-            bodyFont: { family: 'JetBrains Mono', size: 12 },
-            padding: 12
-          }
-        },
-        scales: {
-          y: {
-            grid: { color: '#2a2a2f' },
-            ticks: {
-              color: '#71717a',
-              font: { family: 'JetBrains Mono', size: 11 }
-            }
-          },
-          x: {
-            grid: { color: '#2a2a2f' },
-            ticks: {
-              color: '#71717a',
-              font: { family: 'JetBrains Mono', size: 11 }
-            }
-          }
-        }
-      }
-    });
+function renderHistory() {
+  const tbody = document.getElementById('history');
+  const sorted = [...state.transactions].sort((a,b) => b.date.localeCompare(a.date));
+  if (!sorted.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:30px;">No transactions yet</td></tr>';
+    return;
   }
+  tbody.innerHTML = sorted.map(t => `<tr>
+    <td>${fmtDate(t.date)}</td>
+    <td><span class="tag ${t.type === 'income' ? 'tag-income' : 'tag-expense'}">${t.type}</span></td>
+    <td>${t.category}</td>
+    <td class="${t.type === 'income' ? 'positive' : 'negative'}">${t.type === 'income' ? '+' : '-'}${money(t.amount)}</td>
+    <td title="${(t.note || '').replace(/"/g, '&quot;')}">${t.note || '—'}</td>
+    <td><button class="del" onclick="removeTx('${t.id}')">×</button></td>
+  </tr>`).join('');
+}
 
-  function renderHistory() {
-    const body = document.getElementById('history-body');
-    const sorted = [...state.checkins].sort((a,b) => b.date.localeCompare(a.date));
+function renderAll() { renderStats(); renderChart(); renderCategories(); renderHistory(); }
 
-    if (sorted.length === 0) {
-      body.innerHTML = '<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 32px;">No check-ins yet</td></tr>';
-      return;
-    }
+function saveBudget() {
+  const month = document.getElementById('f-month').value;
+  const amount = Number(document.getElementById('f-budget').value);
+  if (!month || !amount || amount <= 0) return alert('Enter month + budget amount greater than zero.');
+  state.budgets[month] = amount;
+  saveState();
+  renderAll();
+  const msg = document.getElementById('budget-msg');
+  msg.style.opacity = 1;
+  setTimeout(() => msg.style.opacity = 0, 1800);
+}
 
-    const baseline = [...state.checkins].sort((a,b) => a.date.localeCompare(b.date))[0];
+function addTx() {
+  const date = document.getElementById('f-date').value;
+  const type = document.getElementById('f-type').value;
+  const category = document.getElementById('f-category').value;
+  const amount = Number(document.getElementById('f-amount').value);
+  const note = document.getElementById('f-note').value.trim();
+  if (!date || !amount || amount <= 0) return alert('Date and positive amount are required.');
 
-    body.innerHTML = sorted.map(c => {
-      const delta = c === baseline ? 0 : +(c.weight - baseline.weight).toFixed(1);
-      const deltaStr = c === baseline ? 'start' : (delta > 0 ? '+' : '') + delta;
-      const deltaCls = delta < 0 ? 'delta-neg' : delta > 0 ? 'delta-pos' : '';
-      const energyMap = {1:'1·drained',2:'2·low',3:'3·norm',4:'4·strong',5:'5·peak'};
-      return `<tr>
-        <td>${fmtDate(c.date)}</td>
-        <td>${c.weight} lb</td>
-        <td class="${deltaCls}">${deltaStr}</td>
-        <td>${c.waist || '—'}</td>
-        <td>${c.bodyfat || '—'}</td>
-        <td>${c.energy ? energyMap[c.energy] : '—'}</td>
-        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${(c.notes||'').replace(/"/g,'&quot;')}">${c.notes || '—'}</td>
-        <td><button class="row-del" onclick="deleteCheckin('${c.id}')" title="Delete">×</button></td>
-      </tr>`;
-    }).join('');
-  }
+  state.transactions.push({ id: `t_${Date.now()}`, date, type, category, amount, note: note || null });
+  saveState();
+  renderAll();
 
-  function renderStrength() {
-    const grid = document.getElementById('strength-grid');
-    const done = Object.values(state.strength).filter(Boolean).length;
-    const currentWeek = done + 1;
-    grid.innerHTML = Array.from({length: 12}, (_, i) => {
-      const w = i + 1;
-      const isDone = state.strength[w];
-      const isCurrent = w === currentWeek && !isDone;
-      const cls = isDone ? 'done' : isCurrent ? 'current' : '';
-      return `<div class="week-box ${cls}" onclick="toggleStrength(${w})">
-        <div class="w-num">W${w}</div>
-        <div class="w-lbl">${STRENGTH_BLOCKS[w]}</div>
-      </div>`;
-    }).join('');
-  }
+  document.getElementById('f-amount').value = '';
+  document.getElementById('f-note').value = '';
+}
 
-  function renderRunna() {
-    const grid = document.getElementById('runna-grid');
-    grid.innerHTML = RUNNA.map(r => {
-      return `<div class="runna-week">
-        <div class="runna-week-lbl">W${r.w}</div>
-        ${['tue','thu','sat'].map(d => {
-          const key = `${r.w}-${d}`;
-          const done = state.runna[key];
-          return `<div class="runna-session ${done ? 'done' : ''}" onclick="toggleRunna('${key}')">
-            <div class="runna-session-day">${d.toUpperCase()}</div>
-            <div class="runna-session-dist">${r[d]}</div>
-          </div>`;
-        }).join('')}
-      </div>`;
-    }).join('');
-  }
+window.removeTx = function(id) {
+  if (!confirm('Delete this transaction?')) return;
+  state.transactions = state.transactions.filter(t => t.id !== id);
+  saveState();
+  renderAll();
+}
 
-  function renderAll() {
-    renderStats();
-    renderChart();
-    renderHistory();
-    renderStrength();
-    renderRunna();
-  }
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `money-hub-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  // ============ ACTIONS ============
-  async function saveCheckin() {
-    const date = document.getElementById('f-date').value;
-    const weight = parseFloat(document.getElementById('f-weight').value);
-    if (!date || !weight) {
-      alert('Date and weight are required');
-      return;
-    }
-    const checkin = {
-      id: 'c_' + Date.now(),
-      date,
-      weight,
-      waist: document.getElementById('f-waist').value || null,
-      bodyfat: document.getElementById('f-bf').value || null,
-      energy: document.getElementById('f-energy').value || null,
-      sleep: document.getElementById('f-sleep').value || null,
-      notes: document.getElementById('f-notes').value.trim() || null
-    };
+function resetAll() {
+  if (!confirm('Delete all budgets and transactions?')) return;
+  if (!confirm('This cannot be undone. Continue?')) return;
+  state = { transactions: [], budgets: {} };
+  saveState();
+  renderAll();
+}
 
-    // Replace if same date exists
-    state.checkins = state.checkins.filter(c => c.date !== date);
-    state.checkins.push(checkin);
+(function init() {
+  const today = new Date();
+  document.getElementById('f-date').value = today.toISOString().slice(0,10);
+  document.getElementById('f-month').value = today.toISOString().slice(0,7);
 
-    await saveState();
-    renderAll();
+  loadState();
+  renderAll();
 
-    // Reset form
-    ['f-weight','f-waist','f-bf','f-notes','f-sleep'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('f-energy').value = '';
-
-    const msg = document.getElementById('form-msg');
-    msg.classList.add('show');
-    setTimeout(() => msg.classList.remove('show'), 2000);
-  }
-
-  window.deleteCheckin = async function(id) {
-    if (!confirm('Delete this check-in?')) return;
-    state.checkins = state.checkins.filter(c => c.id !== id);
-    await saveState();
-    renderAll();
-  };
-
-  window.toggleStrength = async function(w) {
-    state.strength[w] = !state.strength[w];
-    await saveState();
-    renderAll();
-  };
-
-  window.toggleRunna = async function(key) {
-    state.runna[key] = !state.runna[key];
-    await saveState();
-    renderAll();
-  };
-
-  async function exportJSON() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `progress-tracker-${new Date().toISOString().split('T')[0]}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  async function resetAll() {
-    if (!confirm('Delete ALL data? This cannot be undone.')) return;
-    if (!confirm('Really sure? All check-ins and progress will be lost.')) return;
-    state = { checkins: [], strength: {}, runna: {} };
-    await saveState();
-    renderAll();
-  }
-
-  // ============ INIT ============
-  (async function init() {
-    // Default date to today
-    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
-
-    document.getElementById('btn-save').addEventListener('click', saveCheckin);
-    document.getElementById('btn-export').addEventListener('click', exportJSON);
-    document.getElementById('btn-reset').addEventListener('click', resetAll);
-
-    await loadState();
-    renderAll();
-  })();
+  document.getElementById('btn-budget').addEventListener('click', saveBudget);
+  document.getElementById('btn-add').addEventListener('click', addTx);
+  document.getElementById('btn-export').addEventListener('click', exportJSON);
+  document.getElementById('btn-reset').addEventListener('click', resetAll);
+  document.getElementById('f-month').addEventListener('change', renderAll);
+})();
 </script>
 </body>
 </html>
